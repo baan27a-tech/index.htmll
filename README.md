@@ -2,81 +2,108 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Corazón en Movimiento ❤️</title>
-
+<title>Saturno de Amor</title>
 <style>
 body{
-    margin:0;
-    background:black;
-    overflow:hidden;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    height:100vh;
-    font-family:Arial, sans-serif;
+  margin:0;
+  overflow:hidden;
+  background: radial-gradient(circle at center, #0b0f2a, #000000);
+  font-family: Arial, sans-serif;
 }
 
+/* Estrellas */
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+  from{opacity:0.2;}
+  to{opacity:1;}
+}
+
+/* Saturno */
+.saturn{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:200px;
+  height:200px;
+  background: radial-gradient(circle, #d9a066, #b86b3d);
+  border-radius:50%;
+  box-shadow:0 0 40px rgba(255,150,100,0.6);
+}
+
+/* Anillo de palabras */
+.ring{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) rotateX(65deg);
+  width:350px;
+  height:350px;
+  border-radius:50%;
+  animation: rotateRing 20s linear infinite;
+}
+
+@keyframes rotateRing{
+  from{transform:translate(-50%,-50%) rotateX(65deg) rotate(0deg);}
+  to{transform:translate(-50%,-50%) rotateX(65deg) rotate(360deg);}
+}
+
+.love{
+  position:absolute;
+  color:#ff6ec7;
+  font-size:14px;
+  white-space:nowrap;
+}
+
+/* Corazones flotando */
 .heart{
-    position:relative;
-    width:400px;
-    height:400px;
+  position:absolute;
+  color:#ff4da6;
+  font-size:20px;
+  animation: floatUp 6s linear infinite;
 }
 
-.word{
-    position:absolute;
-    color:#ff2e63;
-    font-weight:bold;
-    font-size:18px;
-    transition: all 1s ease-in-out;
+@keyframes floatUp{
+  from{transform:translateY(100vh); opacity:1;}
+  to{transform:translateY(-10vh); opacity:0;}
 }
 </style>
 </head>
-
 <body>
 
-<div class="heart" id="heart"></div>
+<div class="saturn"></div>
+<div class="ring" id="ring"></div>
 
 <script>
-const heart = document.getElementById("heart");
 
-const positions = [
-[200,40],[160,60],[240,60],
-[120,100],[280,100],
-[90,150],[310,150],
-[110,210],[290,210],
-[150,260],[250,260],
-[180,310],[220,310],
-[200,350]
-];
-
-let words = [];
-
-// Crear palabras
-positions.forEach((pos,i)=>{
-    const span = document.createElement("span");
-    span.className="word";
-    span.innerText="I LOVE YOU";
-    span.style.left=pos[0]+"px";
-    span.style.top=pos[1]+"px";
-    heart.appendChild(span);
-    words.push(span);
-});
-
-// Función para rotar posiciones
-function rotatePositions(){
-    const lastPosition = positions.pop();
-    positions.unshift(lastPosition);
-
-    words.forEach((word,i)=>{
-        word.style.left = positions[i][0] + "px";
-        word.style.top = positions[i][1] + "px";
-    });
+/* Crear estrellas */
+for(let i=0;i<120;i++){
+  let star=document.createElement("div");
+  star.className="star";
+  star.style.top=Math.random()*100+"vh";
+  star.style.left=Math.random()*100+"vw";
+  star.style.animationDuration=(Math.random()*3+1)+"s";
+  document.body.appendChild(star);
 }
 
-// Cambiar posiciones cada 2 segundos
-setInterval(rotatePositions,2000);
-</script>
+/* Palabras de amor */
+let words=["Te amo","Mi princesa","Mi luz","Mi sol","Mi niña","Te quiero mucho","Eres mi todo","Mi corazón","Mi vida","Mi universo"];
+let ring=document.getElementById("ring");
 
-</body>
-</html>
+for(let i=0;i<60;i++){
+  let love=document.createElement("div");
+  love.className="love";
+  love.innerText=words[i%words.length];
+  
+  let angle=i*(360/60);
+  let radius=150;
+  
+  love.style.top=50 + radius*Math.sin(angle*Math.PI/180)+"%";
+  love.style.left=50 + radius*Math.cos(angle*Math.PI/180)+"%
